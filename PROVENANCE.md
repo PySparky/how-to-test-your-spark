@@ -12,4 +12,9 @@ The .gitignore contains material from GitHub's Python ignore template. Its exact
 
 ## Packaging
 
+The repository-level `AGENTS.md` is original PySparky project guidance based
+on issue #11 and the owner's one-board decision. It is part of the existing
+MIT documentation scope and does not change the separate CC0-1.0 `.gitignore`
+terms.
+
 This repository is an educational example, not a published Python package. `pyproject.toml` records the MIT scope and the locked local test environment; no package artifact or PyPI release is produced. Development/test dependency license scopes are recorded in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
