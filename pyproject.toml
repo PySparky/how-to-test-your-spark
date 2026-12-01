@@ -1,0 +1,33 @@
+[project]
+name = "how-to-test-your-spark"
+version = "0.1.0"
+description = "Reproducible examples for testing PySpark transformations"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<3.12"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[dependency-groups]
+dev = [
+    "pyspark==3.5.8",
+    "pytest>=8.4,<9",
+    "ruff>=0.14,<0.15",
+]

@@ -1,12 +1,23 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
     "LICENSE": ("MIT License", "Permission is hereby granted, free of charge"),
     "README.md": ("Original source and documentation", "[LICENSE](LICENSE)", "CC0-1.0"),
-    "PROVENANCE.md": ("CC0-1.0", ".gitignore", "MIT grant"),
-    "THIRD-PARTY-NOTICES.md": ("CC0-1.0", "github/gitignore", ".gitignore"),
+    "pyproject.toml": ('license = "MIT"', 'license-files = ["LICENSE"]'),
+    "PROVENANCE.md": ("CC0-1.0", ".gitignore", "MIT grant", "LEARN-003"),
+    "THIRD-PARTY-NOTICES.md": (
+        "CC0-1.0",
+        "github/gitignore",
+        ".gitignore",
+        "PySpark 3.5.8",
+        "Apache License 2.0",
+        "Py4J 0.10.9.9",
+        "BSD 3-Clause",
+        "pytest 8.4.2",
+        "Ruff 0.14.14",
+    ),
 }
 
 failures = []
