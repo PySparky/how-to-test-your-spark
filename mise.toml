@@ -1,0 +1,38 @@
+[tools]
+python = "3.11.18"
+java = "temurin-17.0.21.1+2"
+uv = "0.13.10"
+
+[tasks.setup]
+description = "Create the locked project environment with uv"
+run = "uv sync --locked"
+
+[tasks.test]
+description = "Run the local PySpark tests"
+run = "uv run --locked pytest"
+
+[tasks.lint]
+description = "Check Python code with Ruff"
+run = "uv run --locked ruff check ."
+
+[tasks.format]
+description = "Format Python code with Ruff"
+run = "uv run --locked ruff format ."
+
+[tasks.format-check]
+description = "Check Ruff formatting without changing files"
+run = "uv run --locked ruff format --check ."
+
+[tasks.license-check]
+description = "Check MIT and third-party license scope"
+run = "uv run --locked python scripts/check_license_scope.py"
+
+[tasks.check]
+description = "Run tests, lint, formatting, and license checks"
+depends = ["setup"]
+run = [
+    "uv run --locked pytest",
+    "uv run --locked ruff check .",
+    "uv run --locked ruff format --check .",
+    "uv run --locked python scripts/check_license_scope.py",
+]

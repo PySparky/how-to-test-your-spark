@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  spark-tests:
+    name: Python ${{ matrix.python }} / Spark 3.5.8
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10.22", "3.11.18"]
+        java: ["temurin-17.0.21.1+2"]
+    env:
+      PYTHON_VERSION: ${{ matrix.python }}
+      JAVA_VERSION: ${{ matrix.java }}
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4
+        with:
+          version: 2026.11.14
+          install: false
+          working_directory: .
+      - name: Install the pinned runtimes
+        run: |
+          mise install "python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10"
+          mise exec "python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10" -- python --version
+          mise exec "python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10" -- uv --version
+          mise exec "python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10" -- java -version
+      - name: Sync locked dependencies
+        run: mise exec "python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10" -- uv sync --locked
+      - name: Run tests and style checks
+        run: |
+          tools=("python@${PYTHON_VERSION}" "java@${JAVA_VERSION}" "uv@0.13.10")
+          mise exec "${tools[@]}" -- uv run --locked pytest
+          mise exec "${tools[@]}" -- uv run --locked ruff check .
+          mise exec "${tools[@]}" -- uv run --locked ruff format --check .
